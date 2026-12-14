@@ -56,3 +56,11 @@ Privacy information can be found at https://privacy.microsoft.com/en-us/
 
 Microsoft and any contributors reserve all other rights, whether under their respective copyrights, patents,
 or trademarks, whether by implication, estoppel or otherwise.
+
+## M09 implementation notes
+
+`POST /checksum` accepts a JSON body such as `{"text": "hello"}` and returns the SHA-256 digest as a hexadecimal string under `checksum`. The expected digest starts with `2cf24dba`. The Pydantic `Text` model defines the required string field.
+
+The original `generate()` function uses `os.urandom(64)` to obtain random bytes, `base64.b64encode()` to encode them as printable characters, `[:body.length]` to slice the result (20 characters by default), and `.decode('utf-8')` to produce a Python string.
+
+After installing the project dependencies, start the application from the repository root with `uvicorn webapp.main:app --reload`. Open `http://localhost:8000/docs` to try the checksum endpoint. Runtime testing was deferred; the expected response is not a recorded test result.
